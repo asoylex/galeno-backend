@@ -5,6 +5,10 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
+use App\Models\Estado;
 
 class DatabaseSeeder extends Seeder
 {
@@ -17,9 +21,23 @@ class DatabaseSeeder extends Seeder
     {
         // User::factory(10)->create();
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+
+        DB::table('users')->insert([
+            'name' => 'Admin',
+            'username' => 'admin',
+            'email' => 'admin@example.com',
+            'password' => Hash::make('password'),
         ]);
+
+        DB::table('users')->insert([
+            'name' => 'User',
+            'username' => 'user',
+            'email' => 'user@example.com',
+            'password' => Hash::make('password'),
+        ]);
+
+        $this->call(EstadosSeed::class);
+        $this->call(TipoPagoSeed::class);
+        $this->call(ProductosSeeder::class);
     }
 }
